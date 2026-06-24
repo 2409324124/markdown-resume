@@ -1,0 +1,62 @@
+@page {
+  size: A4;
+  margin: 10mm 11mm 10mm 11mm;
+}
+
+body.pdf {
+  background: #fff;
+  font-size: 9.6pt;
+  line-height: 1.36;
+}
+
+body.pdf .resume-shell {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body.pdf h1 {
+  font-size: 18pt;
+  padding-bottom: 4pt;
+}
+
+body.pdf h1 + p {
+  margin-top: 3.5pt;
+  font-size: 8.1pt;
+}
+
+body.pdf h2 {
+  margin-top: 8pt;
+  padding-bottom: 2.3pt;
+  font-size: 10.8pt;
+}
+
+body.pdf h3 {
+  margin-top: 5.4pt;
+  font-size: 9.6pt;
+}
+
+body.pdf h3 + p {
+  margin-top: 0.8pt;
+  font-size: 8.1pt;
+}
+
+body.pdf p {
+  margin-top: 3pt;
+}
+
+body.pdf ul {
+  margin-top: 2.2pt;
+  padding-left: 11pt;
+}
+
+body.pdf li {
+  margin: 0.9pt 0;
+}
+
+body.pdf h2,
+body.pdf h3,
+body.pdf li {
+  break-inside: avoid;
+}

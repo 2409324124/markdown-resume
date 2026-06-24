@@ -45,7 +45,7 @@ class ResumeGenerator:
         if elements_less.exists():
             mixins = elements_less.read_text(encoding='utf-8')
 
-        css_files = sorted(css_dir.iterdir())
+        css_files = sorted(css_dir.iterdir(), key=self._css_sort_key)
         result_parts = []
 
         for f in css_files:
@@ -67,6 +67,20 @@ class ResumeGenerator:
                     result_parts.append(content)
 
         return '\n'.join(result_parts)
+
+    @staticmethod
+    def _css_sort_key(path: Path) -> tuple[int, str]:
+        order = {
+            'elements.less': 0,
+            'normalize.css': 1,
+            'resume.css': 2,
+            'resume.less': 2,
+            'screen.css': 3,
+            'screen.less': 3,
+            'pdf.css': 4,
+            'pdf.less': 4,
+        }
+        return order.get(path.name, 10), path.name
 
     @staticmethod
     def _compile_less(less_source: str) -> str:
