@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+    image: markdown-resume:local
+    working_dir: /resume
+    volumes:
+      - .:/resume
+    entrypoint: ["md2resume"]

@@ -1,33 +1,26 @@
-# Utilize multi-stage build to keep image size down
-FROM composer:2.0.4 as composer
-COPY composer.* ./
-RUN composer install --no-dev --optimize-autoloader --no-progress --no-suggest
+FROM python:3.13-slim
 
-# Build the actual image
-FROM php:7.1
+ENV LC_ALL=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-ENV LC_ALL C.UTF-8
-WORKDIR /resume
-CMD ["/bin/bash"]
+WORKDIR /app
 
 RUN apt-get update \
-	&& apt-get install -qqy --no-install-recommends \
-        # This is for enabling the program to be run with watch
-        procps \
-        # Required to run PDF generation
-        wget apt-utils libjpeg62-turbo libxrender1 xfonts-75dpi xfonts-base fontconfig libxext6 \
-        && apt-get autoremove \
-	&& rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends \
+        fontconfig \
+        fonts-dejavu \
+        fonts-noto-cjk \
+        libgdk-pixbuf-2.0-0 \
+        libpango-1.0-0 \
+        libpangoft2-1.0-0 \
+        shared-mime-info \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN cd /root \
-    && wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6-1/wkhtmltox_0.12.6-1.stretch_amd64.deb --no-verbose \
-    && dpkg -i wkhtmltox_0.12.6-1.stretch_amd64.deb
-
-# Enables continously calling a command and piping the output to STDOUT, viewable via docker logs
-RUN printf '#!/bin/bash\nwhile sleep 1; do\n    "$@"\ndone' >> /usr/bin/watch-docker \
-    && chmod +x /usr/bin/watch-docker
-
-COPY --from=composer /app/vendor /app/vendor
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 COPY . /app
+RUN ln -sf /app/bin/md2resume /usr/local/bin/md2resume
 
-RUN ln -s /app/bin/md2resume /usr/bin/md2resume
+WORKDIR /resume
+CMD ["/bin/bash"]

@@ -1,0 +1,5 @@
+.git
+.gitignore
+vendor
+examples/output/*
+!examples/output/EMPTY
