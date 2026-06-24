@@ -47,16 +47,43 @@ python3 md2resume --help
 
 ## Docker
 
-Build the image:
+The Docker image packages the Python CLI and the system libraries needed by
+WeasyPrint. Build it once:
 
 ```bash
 docker compose build
 ```
 
-Run a command:
+Generate HTML from the repository checkout:
 
 ```bash
 docker compose run --rm app html -t modern examples/source/sample.md examples/output/
+```
+
+Generate PDF:
+
+```bash
+docker compose run --rm app pdf -t compact-cn examples/source/zhsample.md examples/output/
+```
+
+List templates or show help:
+
+```bash
+docker compose run --rm app templates
+docker compose run --rm app --help
+```
+
+To avoid root-owned generated files on Linux, pass your host user id:
+
+```bash
+docker compose run --rm --user "$(id -u):$(id -g)" app pdf examples/source/sample.md examples/output/
+```
+
+The image also works without Compose:
+
+```bash
+docker build -t markdown-resume:local .
+docker run --rm -v "$PWD":/resume markdown-resume:local html examples/source/sample.md examples/output/
 ```
 
 ## CLI

@@ -1,6 +1,7 @@
 FROM python:3.13-slim
 
 ENV LC_ALL=C.UTF-8 \
+    LANG=C.UTF-8 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
@@ -19,8 +20,14 @@ RUN apt-get update \
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . /app
 RUN ln -sf /app/bin/md2resume /usr/local/bin/md2resume
+RUN mkdir -p /tmp/.cache/fontconfig && chmod -R 1777 /tmp/.cache
+
+ENV HOME=/tmp \
+    XDG_CACHE_HOME=/tmp/.cache
 
 WORKDIR /resume
-CMD ["/bin/bash"]
+ENTRYPOINT ["md2resume"]
+CMD ["--help"]

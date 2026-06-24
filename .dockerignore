@@ -1,5 +1,8 @@
 .git
 .gitignore
+__pycache__/
+.pytest_cache/
+*.py[cod]
 vendor
 examples/output/*
 !examples/output/EMPTY

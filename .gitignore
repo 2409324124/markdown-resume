@@ -1,8 +1,8 @@
 .idea
 vendor
 examples/resume/_*.md
-examples/output/*.html
-examples/output/*.pdf
+examples/output/*
+!examples/output/EMPTY
 .tmp_pdf_source.html
 __pycache__/
 .pytest_cache/

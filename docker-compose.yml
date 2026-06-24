@@ -6,4 +6,3 @@ services:
     working_dir: /resume
     volumes:
       - .:/resume
-    entrypoint: ["md2resume"]
